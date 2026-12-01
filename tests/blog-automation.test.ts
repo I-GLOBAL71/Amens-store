@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { isOnTopicHostingKeyword } from "../scripts/daily-blog-plan";
 import { deterministicHumanize } from "../scripts/humanize-article";
 import { checkAeoAndGuardrails } from "../scripts/verify-all-skills";
 
@@ -32,5 +33,12 @@ describe("Blog automation guards", () => {
     expect(res.aeoOk).toBe(false);
     expect(res.aeoIssues.length).toBeGreaterThan(0);
     expect(res.guardrailIssues.length).toBeGreaterThan(0);
+  });
+
+  test("isOnTopicHostingKeyword filters off-topic lodging queries", () => {
+    expect(isOnTopicHostingKeyword("hébergement qui accepte les chiens")).toBe(false);
+    expect(isOnTopicHostingKeyword("hotel pas cher paris")).toBe(false);
+    expect(isOnTopicHostingKeyword("comparatif vps moins cher 2026")).toBe(true);
+    expect(isOnTopicHostingKeyword("hébergeur web mobile money cameroun")).toBe(true);
   });
 });

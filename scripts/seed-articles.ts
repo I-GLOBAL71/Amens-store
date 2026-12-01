@@ -61,8 +61,8 @@ const SPECS: Spec[] = [
     title: "Héberger son site en payant avec Orange Money : le guide 2026 sans carte bancaire",
     metaTitle: "Héberger son site en Orange Money (guide 2026)",
     metaDescription:
-      "Héberger ton site en payant avec Orange Money : hébergeurs testés qui acceptent Mobile Money, prix en FCFA, pack WhatsApp clé en main sans carte.",
-    primaryProgram: "nindohost",
+      "Héberger ton site en payant avec Orange Money : Cloudstore Africa testé (Mobile Money), prix en FCFA, pack WhatsApp clé en main sans carte.",
+    primaryProgram: "cloudstore",
     difficulty: "débutant",
     timeEstimate: "15 min",
     costEstimate: "5 000 FCFA/mois",
@@ -75,8 +75,8 @@ const SPECS: Spec[] = [
     title: "Prix de renouvellement des hébergeurs : le vrai coût sur 3 ans (relevés Labo)",
     metaTitle: "Prix renouvellement hébergeurs : coût réel 3 ans",
     metaDescription:
-      "Prix de renouvellement des hébergeurs : le vrai coût sur 3 ans, relevés Labo du 15/11/2026. Hostinger 2,49 € puis 7,99 € — calcule avant de signer.",
-    primaryProgram: "hostinger-vps",
+      "Prix de renouvellement des hébergeurs : le vrai coût sur 3 ans, relevés Labo du 15/11/2026. Hostinger 2,49 € puis 7,99 €, PlanetHoster, Vultr, DigitalOcean.",
+    primaryProgram: "hostinger-web",
     difficulty: "débutant",
     timeEstimate: "10 min",
     costEstimate: "2,49 €/mois",
@@ -89,11 +89,11 @@ const SPECS: Spec[] = [
     title: "Quitter Hostinger sans rien perdre : migration pas à pas (guide testé)",
     metaTitle: "Quitter Hostinger sans rien perdre : migration",
     metaDescription:
-      "Quitter Hostinger sans rien perdre : sauvegarde, migration WordPress, DNS — alternatives avec migration gratuite testées, relevés du 15/11/2026.",
-    primaryProgram: "cloudways",
+      "Quitter Hostinger sans rien perdre : sauvegarde, migration WordPress, DNS — alternatives avec migration gratuite testées (PlanetHoster, DigitalOcean), relevés 2026.",
+    primaryProgram: "planethoster",
     difficulty: "intermédiaire",
     timeEstimate: "2 h",
-    costEstimate: "10 €/mois",
+    costEstimate: "5,00 €/mois",
   },
   {
     file: "promos-black-friday-2026.md",
@@ -103,8 +103,8 @@ const SPECS: Spec[] = [
     title: "Black Friday 2026 hébergement : les vraies remises, renouvellements inclus",
     metaTitle: "Black Friday 2026 hébergement : vraies remises",
     metaDescription:
-      "Black Friday 2026 hébergement : les vraies remises, renouvellements inclus. Offres suivies par notre Labo, codes diffusés en avant-première.",
-    primaryProgram: "hostinger-vps",
+      "Black Friday 2026 hébergement : les vraies remises, renouvellements inclus. Offres suivies par notre Labo (Hostinger, PlanetHoster, Namecheap, Vultr).",
+    primaryProgram: "hostinger-web",
     difficulty: "débutant",
     timeEstimate: "5 min",
     costEstimate: "2,49 €/mois",
@@ -117,11 +117,11 @@ const SPECS: Spec[] = [
     title: "Créer une adresse email pro avec ton nom de domaine en 15 minutes (guide 2026)",
     metaTitle: "Créer une adresse email pro sur domaine (2026)",
     metaDescription:
-      "Créer une adresse email pro sur ton domaine en 15 min : Hostinger Email 1,99 €/boîte, SPF/DKIM/DMARC expliqués, config Outlook et Gmail testée.",
+      "Créer une adresse email pro sur ton domaine en 15 min : Hostinger Email 1,99 €/boîte ou Namecheap Private Email 1,48 €/mois, SPF/DKIM/DMARC expliqués.",
     primaryProgram: "hostinger-email",
     difficulty: "débutant",
     timeEstimate: "15 min",
-    costEstimate: "1,99 €/boîte",
+    costEstimate: "1,48 €/boîte",
   },
   {
     file: "pannes-ovh.md",
@@ -131,8 +131,8 @@ const SPECS: Spec[] = [
     title: "OVH en panne : que faire (et comment vérifier que c'est bien ton hébergeur)",
     metaTitle: "OVH en panne : vérifier et réagir en 5 min",
     metaDescription:
-      "OVH en panne : vérifie en 5 minutes si c'est ton hébergeur (uptime Labo 99,92 %), alternatives immédiates et migration sans perdre tes données.",
-    primaryProgram: "o2switch",
+      "OVH en panne : vérifie en 5 minutes si le souci vient de ton hébergeur, alternatives immédiates (PlanetHoster, DigitalOcean, Vultr) et migration sans perte.",
+    primaryProgram: "planethoster",
     difficulty: "débutant",
     timeEstimate: "10 min",
     costEstimate: "5,00 €/mois",
@@ -159,11 +159,11 @@ const SPECS: Spec[] = [
     title: "Héberger les sites de tes clients sans exploser ta marge : le guide agence 2026",
     metaTitle: "Héberger ses clients sans perdre de marge (2026)",
     metaDescription:
-      "Héberger les sites de tes clients : Cloudways 10 €/mois revendus 20 €, marge 2 064 €/an sur 10 clients, white-label et facturation prête.",
-    primaryProgram: "cloudways",
+      "Héberger les sites de tes clients : DigitalOcean 6 €/mois ou PlanetHoster HybridCloud revendus 20 €/site, marge > 2 000 €/an sur 10 clients.",
+    primaryProgram: "digitalocean-agence",
     difficulty: "intermédiaire",
     timeEstimate: "1 h",
-    costEstimate: "10,00 €/mois",
+    costEstimate: "6,00 €/mois",
   },
 ];
 

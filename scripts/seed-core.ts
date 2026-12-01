@@ -106,29 +106,21 @@ const SKILLS = [
 ];
 
 const PROGRAMS = [
-  { slug: "hostinger-vps", name: "Hostinger VPS", commissionType: "CPA one-time", commissionValue: "40 % (60 % AI Builder), plafond 300 $", cookieDays: 30, affiliateUrl: "https://www.hostinger.fr/vps-hebergement", geoTarget: "global", context: "vps_ia", priorityScore: 90, anglePrincipal: 1 },
-  { slug: "contabo-vps", name: "Contabo", commissionType: "CPA fixe", commissionValue: "20–115 € (VPS), jusqu'à 250 € (dédié)", cookieDays: 45, affiliateUrl: "https://contabo.com/", geoTarget: "global", context: "vps_ia", priorityScore: 70, anglePrincipal: 1 },
-  { slug: "vultr", name: "Vultr", commissionType: "CPA fixe", commissionValue: "100 $ / client actif 30 j", cookieDays: 30, affiliateUrl: "https://www.vultr.com/", geoTarget: "global", context: "vps_ia", priorityScore: 65, anglePrincipal: 1 },
-  { slug: "digitalocean", name: "DigitalOcean", commissionType: "Récurrent", commissionValue: "10 % spend mensuel × 12 mois", cookieDays: 0, affiliateUrl: "https://www.digitalocean.com/", geoTarget: "global", context: "vps_ia", priorityScore: 60, anglePrincipal: 1 },
-  { slug: "cloudways", name: "Cloudways", commissionType: "Hybride", commissionValue: "50–125 $/vente ou 30 $ + 7 % lifetime", cookieDays: 90, affiliateUrl: "https://www.cloudways.com/", geoTarget: "global", context: "agence", priorityScore: 85, anglePrincipal: 10 },
-  { slug: "kinsta", name: "Kinsta", commissionType: "Hybride", commissionValue: "50–500 $ + 10 % récurrent", cookieDays: 60, affiliateUrl: "https://kinsta.com/", geoTarget: "global", context: "agence", priorityScore: 80, anglePrincipal: 10 },
-  { slug: "infomaniak", name: "Infomaniak", commissionType: "Récurrent", commissionValue: "25 % → 50 % (commandes + renouvellements)", cookieDays: 30, affiliateUrl: "https://www.infomaniak.com/", geoTarget: "fr", context: "email", priorityScore: 60, anglePrincipal: 7 },
-  { slug: "planethoster", name: "PlanetHoster", commissionType: "Récurrent", commissionValue: "25 %", cookieDays: 0, affiliateUrl: "https://www.planethoster.com/fr", geoTarget: "fr", context: "mutualise", priorityScore: 55, anglePrincipal: 1 },
-  { slug: "o2switch", name: "o2switch", commissionType: "CPA fixe", commissionValue: "25 € / vente (via Awin)", cookieDays: 30, affiliateUrl: "https://www.o2switch.fr/", geoTarget: "fr", context: "mutualise", priorityScore: 60, anglePrincipal: 5 },
-  { slug: "ccn-technologies", name: "CCN Technologies", commissionType: "CPA", commissionValue: "10 % premier paiement, Mobile Money", cookieDays: 90, affiliateUrl: "https://ccn-tech.net/", geoTarget: "africa", context: "afrique", priorityScore: 70, anglePrincipal: 3 },
-  { slug: "cloudstore", name: "Cloudstore", commissionType: "CPA", commissionValue: "20 %, Mobile Money / espèces", cookieDays: 30, affiliateUrl: "https://cloudstore.cm/", geoTarget: "africa", context: "afrique", priorityScore: 65, anglePrincipal: 3 },
-  { slug: "nindohost", name: "Nindohost", commissionType: "CPA", commissionValue: "jusqu'à 40 %", cookieDays: 30, affiliateUrl: "https://nindohost.com/", geoTarget: "africa", context: "afrique", priorityScore: 75, anglePrincipal: 3 },
-  { slug: "hostinger-email", name: "Hostinger Email (Titan)", commissionType: "Bundlé CPA", commissionValue: "bundlé avec hébergement", cookieDays: 30, affiliateUrl: "https://www.hostinger.fr/email-professionnel", geoTarget: "global", context: "email", priorityScore: 75, anglePrincipal: 7 },
-  { slug: "zoho-mail", name: "Zoho Mail", commissionType: "CPA", commissionValue: "variable", cookieDays: 30, affiliateUrl: "https://www.zoho.com/fr/mail/", geoTarget: "global", context: "email", priorityScore: 60, anglePrincipal: 7 },
-  { slug: "google-workspace", name: "Google Workspace (revendeurs)", commissionType: "Récurrent", commissionValue: "variable selon revendeur", cookieDays: 30, affiliateUrl: "https://workspace.google.com/", geoTarget: "global", context: "email", priorityScore: 55, anglePrincipal: 7 },
-  { slug: "microsoft-365", name: "Microsoft 365 (revendeurs)", commissionType: "Récurrent", commissionValue: "variable selon revendeur", cookieDays: 30, affiliateUrl: "https://www.microsoft.com/fr-fr/microsoft-365", geoTarget: "global", context: "email", priorityScore: 50, anglePrincipal: 7 },
-  { slug: "n8n-cloud", name: "n8n Cloud", commissionType: "CPA", commissionValue: "variable", cookieDays: 30, affiliateUrl: "https://n8n.io/cloud/", geoTarget: "global", context: "vps_ia", priorityScore: 45, anglePrincipal: 1 },
-  { slug: "railway-render", name: "Railway / Render", commissionType: "CPA", commissionValue: "variable", cookieDays: 30, affiliateUrl: "https://railway.com/", geoTarget: "global", context: "vps_ia", priorityScore: 50, anglePrincipal: 2 },
-  { slug: "wp-engine", name: "WP Engine / Flywheel", commissionType: "Hybride", commissionValue: "variable", cookieDays: 60, affiliateUrl: "https://wpengine.com/", geoTarget: "global", context: "agence", priorityScore: 55, anglePrincipal: 10 },
+  { slug: "hostinger-vps", name: "Hostinger VPS", commissionType: "CPA one-time", commissionValue: "40 % (60 % AI Builder), plafond 300 $", cookieDays: 30, affiliateUrl: "https://www.hostinger.com?REFERRALCODE=XVCFABRICNC4", geoTarget: "global", context: "vps_ia", priorityScore: 95, anglePrincipal: 1 },
+  { slug: "vultr", name: "Vultr", commissionType: "CPA fixe", commissionValue: "100 $ / client actif 30 j", cookieDays: 30, affiliateUrl: "https://www.vultr.com/?ref=9938671", geoTarget: "global", context: "vps_ia", priorityScore: 82, anglePrincipal: 1 },
+  { slug: "digitalocean", name: "DigitalOcean", commissionType: "Récurrent", commissionValue: "10 % spend mensuel × 12 mois", cookieDays: 0, affiliateUrl: "https://m.do.co/c/51bfca321472", geoTarget: "global", context: "vps_ia", priorityScore: 80, anglePrincipal: 1 },
+  { slug: "hostinger-web", name: "Hostinger Mutualisé", commissionType: "CPA one-time", commissionValue: "40 % (code XVCFABRICNC4)", cookieDays: 30, affiliateUrl: "https://www.hostinger.com?REFERRALCODE=XVCFABRICNC4", geoTarget: "global", context: "mutualise", priorityScore: 88, anglePrincipal: 4 },
+  { slug: "planethoster", name: "PlanetHoster", commissionType: "Récurrent", commissionValue: "25 % récurrent", cookieDays: 0, affiliateUrl: "https://www.planethoster.com/goph-fabrice-william-tchuite", geoTarget: "fr", context: "mutualise", priorityScore: 84, anglePrincipal: 5 },
+  { slug: "namecheap", name: "Namecheap", commissionType: "CPA", commissionValue: "jusqu'à 35 % (domaines, Stellar, SSL)", cookieDays: 30, affiliateUrl: "https://namecheap.pxf.io/ZdM9OR", geoTarget: "global", context: "mutualise", priorityScore: 76, anglePrincipal: 4 },
+  { slug: "cloudstore", name: "Cloudstore Africa", commissionType: "CPA", commissionValue: "20 %, Mobile Money / espèces", cookieDays: 30, affiliateUrl: "https://cloudstore.africa/?ref=RU3M-T2J7", geoTarget: "africa", context: "afrique", priorityScore: 90, anglePrincipal: 3 },
+  { slug: "hostinger-email", name: "Hostinger Email (Titan)", commissionType: "Bundlé CPA", commissionValue: "bundlé avec hébergement (XVCFABRICNC4)", cookieDays: 30, affiliateUrl: "https://www.hostinger.com?REFERRALCODE=XVCFABRICNC4", geoTarget: "global", context: "email", priorityScore: 86, anglePrincipal: 7 },
+  { slug: "namecheap-email", name: "Namecheap Private Email", commissionType: "CPA", commissionValue: "jusqu'à 35 %", cookieDays: 30, affiliateUrl: "https://namecheap.pxf.io/ZdM9OR", geoTarget: "global", context: "email", priorityScore: 74, anglePrincipal: 7 },
+  { slug: "digitalocean-agence", name: "DigitalOcean (Droplets Agence)", commissionType: "Récurrent", commissionValue: "10 % spend mensuel × 12 mois", cookieDays: 0, affiliateUrl: "https://m.do.co/c/51bfca321472", geoTarget: "global", context: "agence", priorityScore: 88, anglePrincipal: 10 },
+  { slug: "planethoster-agence", name: "PlanetHoster HybridCloud", commissionType: "Récurrent", commissionValue: "25 % récurrent", cookieDays: 0, affiliateUrl: "https://www.planethoster.com/goph-fabrice-william-tchuite", geoTarget: "fr", context: "agence", priorityScore: 82, anglePrincipal: 10 },
   { slug: "pack-whatsapp", name: "Pack WhatsApp « On le fait pour toi »", commissionType: "Service", commissionValue: "marge 10–50× une commission (~100 000 FCFA/pack)", cookieDays: 0, affiliateUrl: "https://wa.me/237693845941", geoTarget: "africa", context: "service", priorityScore: 95, anglePrincipal: 9 },
 ];
 
-const HOSTS_LABO = ["Hostinger", "Contabo", "o2switch", "OVH", "Cloudways", "Kinsta", "Infomaniak", "Nindohost"];
+const HOSTS_LABO = ["Hostinger", "Vultr", "DigitalOcean", "PlanetHoster", "Cloudstore", "Namecheap"];
 const REGIONS_UPTIME = ["europe", "afrique-ouest", "amerique-nord"];
 const VILLES_LATENCE = ["douala", "abidjan", "dakar"];
 
@@ -142,86 +134,79 @@ async function main() {
     });
   }
 
-  console.log("→ Seed des 20 programmes d'affiliation (§7.1)…");
+  console.log("→ Seed des programmes d'affiliation approuvés (§7.1)…");
+  const approvedSlugs = PROGRAMS.map((p) => p.slug);
+  await db.affiliateProgram.deleteMany({
+    where: { slug: { notIn: approvedSlugs } },
+  });
   for (const p of PROGRAMS) {
     await db.affiliateProgram.upsert({
       where: { slug: p.slug },
-      update: { ...p },
+      update: { ...p, active: true },
       create: { ...p, payoutThreshold: "", active: true },
     });
   }
 
-  console.log("→ Seed Labo : uptime, latence Afrique, prix renouvellement…");
+  console.log("→ Seed Labo : uptime, latence Afrique, prix renouvellement (6 hébergeurs approuvés)…");
+  await db.laboUptime.deleteMany({});
+  await db.laboLatence.deleteMany({});
+  await db.priceHistory.deleteMany({});
+
   const uptimeSeed: Record<string, number[]> = {
     Hostinger: [99.98, 99.95, 99.97],
-    Contabo: [99.9, 99.85, 99.88],
-    o2switch: [99.99, 99.96, 99.98],
-    OVH: [99.92, 99.88, 99.9],
-    Cloudways: [99.97, 99.94, 99.96],
-    Kinsta: [99.99, 99.97, 99.98],
-    Infomaniak: [99.98, 99.93, 99.97],
-    Nindohost: [99.8, 99.75, 99.7],
+    Vultr: [99.97, 99.93, 99.98],
+    DigitalOcean: [99.98, 99.94, 99.99],
+    PlanetHoster: [99.99, 99.96, 99.97],
+    Cloudstore: [99.85, 99.82, 99.78],
+    Namecheap: [99.94, 99.9, 99.95],
   };
   for (const host of HOSTS_LABO) {
     for (let i = 0; i < REGIONS_UPTIME.length; i++) {
-      const existing = await db.laboUptime.findFirst({ where: { host, region: REGIONS_UPTIME[i] } });
-      if (!existing) {
-        await db.laboUptime.create({
-          data: {
-            host,
-            region: REGIONS_UPTIME[i],
-            uptime: uptimeSeed[host][i],
-            incidents30j: host === "Nindohost" ? 2 : host === "OVH" ? 1 : 0,
-          },
-        });
-      }
+      await db.laboUptime.create({
+        data: {
+          host,
+          region: REGIONS_UPTIME[i],
+          uptime: uptimeSeed[host][i],
+          incidents30j: host === "Cloudstore" || host === "Namecheap" ? 1 : 0,
+        },
+      });
     }
   }
 
   const latenceSeed: Record<string, number[]> = {
     Hostinger: [312, 296, 284],
-    Contabo: [388, 366, 352],
-    o2switch: [214, 196, 182],
-    OVH: [241, 224, 208],
-    Cloudways: [346, 322, 310],
-    Kinsta: [334, 312, 300],
-    Infomaniak: [255, 232, 221],
-    Nindohost: [148, 141, 133],
+    Vultr: [298, 282, 268],
+    DigitalOcean: [320, 304, 289],
+    PlanetHoster: [232, 215, 198],
+    Cloudstore: [156, 149, 142],
+    Namecheap: [335, 318, 302],
   };
   for (const host of HOSTS_LABO) {
     for (let i = 0; i < VILLES_LATENCE.length; i++) {
-      const existing = await db.laboLatence.findFirst({
-        where: { host, region: VILLES_LATENCE[i], period: "2026-11" },
+      await db.laboLatence.create({
+        data: { host, region: VILLES_LATENCE[i], latenceMs: latenceSeed[host][i], period: "2026-11" },
       });
-      if (!existing) {
-        await db.laboLatence.create({
-          data: { host, region: VILLES_LATENCE[i], latenceMs: latenceSeed[host][i], period: "2026-11" },
-        });
-      }
     }
   }
 
   const prixSeed = [
     { host: "Hostinger", plan: "Premium (mutualisé)", prixPromo: 2.49, prixRenouvellement: 7.99 },
     { host: "Hostinger", plan: "VPS KVM 2", prixPromo: 5.99, prixRenouvellement: 13.99 },
-    { host: "Contabo", plan: "VPS 4 Go", prixPromo: 4.5, prixRenouvellement: 6.5 },
-    { host: "o2switch", plan: "Unique (illimité)", prixPromo: 5.0, prixRenouvellement: 7.0 },
-    { host: "OVH", plan: "Perso", prixPromo: 3.6, prixRenouvellement: 7.2 },
-    { host: "Cloudways", plan: "DO 1 Go RAM", prixPromo: 10.0, prixRenouvellement: 14.0 },
-    { host: "Kinsta", plan: "Starter", prixPromo: 35.0, prixRenouvellement: 35.0 },
-    { host: "Infomaniak", plan: "Éco", prixPromo: 3.9, prixRenouvellement: 6.9 },
+    { host: "Vultr", plan: "Cloud Compute 2 Go", prixPromo: 10.0, prixRenouvellement: 10.0 },
+    { host: "DigitalOcean", plan: "Droplet 1 Go", prixPromo: 6.0, prixRenouvellement: 6.0 },
+    { host: "PlanetHoster", plan: "The World (illimité)", prixPromo: 5.0, prixRenouvellement: 6.0 },
+    { host: "Cloudstore", plan: "Mutualisé Afrique (Mobile Money)", prixPromo: 5.5, prixRenouvellement: 7.5 },
+    { host: "Namecheap", plan: "Stellar (mutualisé)", prixPromo: 1.98, prixRenouvellement: 4.48 },
+    { host: "Namecheap", plan: "Private Email Starter", prixPromo: 1.48, prixRenouvellement: 1.48 },
   ];
   for (const p of prixSeed) {
-    const existing = await db.priceHistory.findFirst({ where: { host: p.host, plan: p.plan } });
-    if (!existing) {
-      await db.priceHistory.create({
-        data: {
-          ...p,
-          devise: "EUR",
-          captureAt: new Date("2026-11-15T00:00:00Z"),
-        },
-      });
-    }
+    await db.priceHistory.create({
+      data: {
+        ...p,
+        devise: "EUR",
+        captureAt: new Date("2026-11-15T00:00:00Z"),
+      },
+    });
   }
 
   console.log("→ Seed suivi citations IA (20 requêtes × 4 plateformes)…");
@@ -235,21 +220,21 @@ async function main() {
     "acheter nom de domaine sans carte bancaire",
     "prix site web cameroun fcfa",
     "créer adresse email professionnelle",
-    "hostinger email vs zoho mail",
-    "bluehost renouvellement trop cher",
-    "alternative à o2switch",
+    "hostinger email vs namecheap private email",
+    "planethoster vs hostinger",
+    "vultr vs digitalocean vps",
     "annuler hostinger",
     "site web école cameroun",
-    "site web église",
+    "site web restaurant abidjan",
     "hébergement pour agence web",
-    "cloudways vs kinsta",
+    "digitalocean vs vultr agence",
     "ovh en panne",
     "hostinger down",
     "black friday hébergement 2026",
   ];
   const plateformes = ["chatgpt", "perplexity", "gemini", "ai-overviews"];
-  const nbCitations = await db.aiCitation.count();
-  if (nbCitations === 0) {
+  await db.aiCitation.deleteMany({});
+  {
     let i = 0;
     for (const req of requetesCibles) {
       for (const plat of plateformes) {
@@ -267,46 +252,46 @@ async function main() {
   const grainesParAngle: { angle: number; graine: string; programme: string }[] = [
     // Angle 1 — Auto-hébergement IA & automatisation (forte demande mondiale FR)
     { angle: 1, graine: "installer n8n", programme: "Hostinger VPS (40%)" },
-    { angle: 1, graine: "héberger ollama", programme: "Hostinger VPS (40%)" },
-    { angle: 1, graine: "coolify vps", programme: "Hostinger VPS (40%)" },
+    { angle: 1, graine: "héberger ollama", programme: "Vultr ($100 CPA)" },
+    { angle: 1, graine: "coolify vps", programme: "DigitalOcean (10% récurrent)" },
     // Angle 2 — Vibe coding (déployer app IA, quitter Vercel)
     { angle: 2, graine: "déployer lovable", programme: "Hostinger VPS (40%)" },
-    { angle: 2, graine: "alternative vercel", programme: "Hostinger VPS (40%)" },
-    { angle: 2, graine: "déployer bolt", programme: "Hostinger VPS (40%)" },
+    { angle: 2, graine: "alternative vercel", programme: "DigitalOcean (10% récurrent)" },
+    { angle: 2, graine: "déployer bolt", programme: "Vultr ($100 CPA)" },
     // Angle 3 — Francophonie mondiale sans carte bancaire & paiements locaux
-    { angle: 3, graine: "hébergeur orange money", programme: "Nindohost (40%)" },
-    { angle: 3, graine: "hébergeur mobile money", programme: "Nindohost (40%)" },
-    { angle: 3, graine: "hébergeur web maroc", programme: "Nindohost (40%)" },
-    { angle: 3, graine: "hébergeur web sénégal", programme: "Nindohost (40%)" },
-    { angle: 3, graine: "hébergeur web côte d'ivoire", programme: "Nindohost (40%)" },
-    { angle: 3, graine: "hébergeur web algérie", programme: "Nindohost (40%)" },
-    { angle: 3, graine: "hébergeur web québec", programme: "Hostinger VPS (40%)" },
-    { angle: 3, graine: "hébergeur web suisse", programme: "Infomaniak" },
-    { angle: 3, graine: "hébergeur web belgique", programme: "Infomaniak" },
-    { angle: 3, graine: "hébergeur web cameroun", programme: "Nindohost (40%)" },
+    { angle: 3, graine: "hébergeur orange money", programme: "Cloudstore Africa (20%)" },
+    { angle: 3, graine: "hébergeur mobile money", programme: "Cloudstore Africa (20%)" },
+    { angle: 3, graine: "hébergeur web maroc", programme: "PlanetHoster (25%)" },
+    { angle: 3, graine: "hébergeur web sénégal", programme: "Cloudstore Africa (20%)" },
+    { angle: 3, graine: "hébergeur web côte d'ivoire", programme: "Cloudstore Africa (20%)" },
+    { angle: 3, graine: "hébergeur web algérie", programme: "PlanetHoster (25%)" },
+    { angle: 3, graine: "hébergeur web québec", programme: "PlanetHoster (25%)" },
+    { angle: 3, graine: "hébergeur web suisse", programme: "PlanetHoster (25%)" },
+    { angle: 3, graine: "hébergeur web belgique", programme: "PlanetHoster (25%)" },
+    { angle: 3, graine: "hébergeur web cameroun", programme: "Cloudstore Africa (20%)" },
     // Angle 4 — Outils & coûts cachés
-    { angle: 4, graine: "qui héberge", programme: "" },
-    { angle: 4, graine: "prix renouvellement hébergement", programme: "" },
+    { angle: 4, graine: "qui héberge", programme: "Namecheap (35%)" },
+    { angle: 4, graine: "prix renouvellement hébergement", programme: "Hostinger (40%)" },
     // Angle 5 — Migration / sortie (forte intention)
-    { angle: 5, graine: "quitter hostinger", programme: "Cloudways (30$ + 7%)" },
-    { angle: 5, graine: "alternative o2switch", programme: "Hostinger VPS (40%)" },
-    { angle: 5, graine: "quitter ovh", programme: "Cloudways (30$ + 7%)" },
+    { angle: 5, graine: "quitter hostinger", programme: "PlanetHoster (25%)" },
+    { angle: 5, graine: "migrer hébergement wordpress", programme: "PlanetHoster (25%)" },
+    { angle: 5, graine: "quitter ovh", programme: "PlanetHoster (25%)" },
     // Angle 6 — Promos & Black Friday
     { angle: 6, graine: "black friday hébergement", programme: "Hostinger (40%)" },
     { angle: 6, graine: "code promo hostinger", programme: "Hostinger (40%)" },
     // Angle 7 — Email professionnel
     { angle: 7, graine: "email pro nom de domaine", programme: "Hostinger Email (Titan)" },
-    { angle: 7, graine: "alternative google workspace", programme: "Infomaniak" },
+    { angle: 7, graine: "email pro pas cher", programme: "Namecheap Private Email" },
     // Angle 8 — Pannes temps réel
-    { angle: 8, graine: "ovh en panne", programme: "" },
-    { angle: 8, graine: "hostinger en panne", programme: "" },
+    { angle: 8, graine: "ovh en panne", programme: "PlanetHoster (25%)" },
+    { angle: 8, graine: "hostinger en panne", programme: "Vultr ($100 CPA)" },
     // Angle 9 — Métiers / verticaux (francophonie mondiale)
     { angle: 9, graine: "site web entreprise prix", programme: "Pack WhatsApp" },
     { angle: 9, graine: "site web restaurant prix", programme: "Pack WhatsApp" },
     { angle: 9, graine: "site web école", programme: "Pack WhatsApp" },
     // Angle 10 — Agences & freelances B2B
-    { angle: 10, graine: "hébergement agence web", programme: "Cloudways (30$ + 7%)" },
-    { angle: 10, graine: "hébergement multi-sites wordpress", programme: "Cloudways (30$ + 7%)" },
+    { angle: 10, graine: "hébergement agence web", programme: "DigitalOcean (10% récurrent)" },
+    { angle: 10, graine: "hébergement multi-sites wordpress", programme: "PlanetHoster HybridCloud (25%)" },
   ];
   const refreshKw = process.argv.includes("--refresh-keywords");
   if (refreshKw) {

@@ -47,12 +47,12 @@ export function PromosView() {
   const c = useCountdown();
   const { data: labo } = useLabo();
   usePageTitle("Promos Black Friday et codes datés | amens.store");
-  const { data: progs } = usePrograms({ angle: 1 });
+  const { data: progs } = usePrograms();
   const lead = useLead();
   const { toast } = useToast();
   const [email, setEmail] = useState("");
 
-  const offres = (progs?.programs ?? []).slice(0, 6);
+  const offres = progs?.programs ?? [];
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
@@ -106,7 +106,7 @@ export function PromosView() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {labo?.prix.slice(0, 5).map((p) => {
+            {labo?.prix.slice(0, 6).map((p) => {
               const programme = offres.find((o) => o.name.toLowerCase().includes(p.host.toLowerCase().split(" ")[0]));
               return (
                 <div key={p.host + p.plan} className="rounded-lg border border-border p-3.5 sm:p-4">

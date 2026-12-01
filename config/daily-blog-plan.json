@@ -74,5 +74,81 @@
         "status": "published"
       }
     ]
+  },
+  "2026-11-28": {
+    "date": "2026-11-28",
+    "slots": [
+      {
+        "slot": 1,
+        "creneau": "08:30 (Matin)",
+        "angle": 9,
+        "silo": "metiers",
+        "requete": "restaurant abidjan prix",
+        "title": "Restaurant abidjan prix : guide complet et testé (2026)",
+        "slug": "metiers/restaurant-abidjan-prix",
+        "draftPath": "content\\drafts\\2026-11-28\\metiers-restaurant-abidjan-prix.md",
+        "status": "published"
+      },
+      {
+        "slot": 2,
+        "creneau": "13:00 (Midi)",
+        "angle": 2,
+        "silo": "deployer-mon-app",
+        "requete": "deploy lovable app on vercel",
+        "title": "Deploy lovable app on vercel : guide complet et testé (2026)",
+        "slug": "deployer-mon-app/deploy-lovable-app-on-vercel",
+        "draftPath": "content\\drafts\\2026-11-28\\deployer-mon-app-deploy-lovable-app-on-vercel.md",
+        "status": "published"
+      },
+      {
+        "slot": 3,
+        "creneau": "18:30 (Soir)",
+        "angle": 5,
+        "silo": "migrer",
+        "requete": "quitter sans preavis maroc",
+        "title": "Quitter sans preavis maroc : guide complet et testé (2026)",
+        "slug": "migrer/quitter-sans-preavis-maroc",
+        "draftPath": "content\\drafts\\2026-11-28\\migrer-quitter-sans-preavis-maroc.md",
+        "status": "published"
+      }
+    ]
+  },
+  "2026-11-29": {
+    "date": "2026-11-29",
+    "slots": [
+      {
+        "slot": 1,
+        "creneau": "08:30 (Matin)",
+        "angle": 10,
+        "silo": "agences",
+        "requete": "hébergement agence web",
+        "title": "Hébergement agence web : guide complet et testé (2026)",
+        "slug": "agences/hebergement-agence-web",
+        "draftPath": "content\\drafts\\2026-11-29\\agences-hebergement-agence-web.md",
+        "status": "planned"
+      },
+      {
+        "slot": 2,
+        "creneau": "13:00 (Midi)",
+        "angle": 3,
+        "silo": "afrique",
+        "requete": "hébergeur web mobile money",
+        "title": "Hébergeur web mobile money : guide complet et testé (2026)",
+        "slug": "afrique/hebergeur-web-mobile-money",
+        "draftPath": "content\\drafts\\2026-11-29\\afrique-hebergeur-web-mobile-money.md",
+        "status": "planned"
+      },
+      {
+        "slot": 3,
+        "creneau": "18:30 (Soir)",
+        "angle": 6,
+        "silo": "promos",
+        "requete": "hébergement site web tunisie prix",
+        "title": "Hébergement site web tunisie prix : guide complet et testé (2026)",
+        "slug": "promos/hebergement-site-web-tunisie-prix",
+        "draftPath": "content\\drafts\\2026-11-29\\promos-hebergement-site-web-tunisie-prix.md",
+        "status": "planned"
+      }
+    ]
   }
 }

@@ -54,7 +54,7 @@ export async function GET() {
     "",
     "## Données clés (Labo public)",
     "",
-    "- Uptime 8 hébergeurs × 3 régions, ping 60 s : /api/labo",
+    "- Uptime 6 hébergeurs × 3 régions, ping 60 s : /api/labo",
     "- Latence Afrique depuis Douala, Abidjan, Dakar : /api/labo",
     "- Prix de renouvellement vs promo (veille mensuelle) : /api/labo",
     "",

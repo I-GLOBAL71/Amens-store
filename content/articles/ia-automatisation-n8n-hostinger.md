@@ -1,20 +1,20 @@
 # Installer n8n sur un VPS Hostinger en 10 minutes (testé en novembre 2026)
 
-Tu repars d'ici avec n8n auto-hébergé, en HTTPS, sur ton propre VPS : workflows illimités, zéro facture par exécution. Mon plan conseillé reste le KVM 2 (8 Go) à 5,99 € par mois en promo, puis 13,99 € au renouvellement (relevé le 15/11/2026). C'est la première brique du [guide IA & automatisation](/ia-automatisation/).
+Tu repars d'ici avec n8n auto-hébergé, en HTTPS, sur ton propre VPS : workflows illimités, zéro facture par exécution. Mon plan conseillé reste le Hostinger KVM 2 (8 Go) à 5,99 € par mois en promo, puis 13,99 € au renouvellement (relevé le 15/11/2026). C'est la première brique du [guide IA & automatisation](/ia-automatisation/).
 
 ## 1. Ce qu'il te faut (prérequis)
 
-- Un VPS Hostinger KVM 2 (8 Go de RAM, 2 vCPU) sous Ubuntu 24.04 LTS, livré depuis hPanel en deux minutes.
+- Un VPS Hostinger KVM 2 (8 Go de RAM, 2 vCPU) sous Ubuntu 24.04 LTS, livré depuis hPanel en deux minutes (ou une instance Vultr / DigitalOcean équivalente).
 - Ton accès SSH root avec la clé privée téléchargée à la création du serveur. Garde-la hors de ton dossier Téléchargements.
-- Le sous-domaine qui pointera vers l'IP publique, par exemple n8n.mondomaine.fr.
+- Le sous-domaine qui pointera vers l'IP publique, par exemple n8n.mondomaine.fr (géré chez Namecheap ou Hostinger).
 - Dix minutes chrono. Ma dernière installation a pris 9 min 40 s, pare-feu compris.
 - Côté budget : 5,99 € par mois en promo, 13,99 € ensuite (relevé le 15/11/2026).
 
 ## 2. Pourquoi ce choix (et pas un autre)
 
-Je pars sur Hostinger parce que le KVM 2 offre 8 Go de RAM pour 5,99 € en promo, que l'uptime Labo atteint 99,95 % depuis l'Afrique de l'Ouest, et que n8n tourne mieux avec de la marge mémoire. Le cloud officiel n8n facture environ 20 € par mois (constaté le 23/11/2026). Ton VPS est remboursé en un trimestre.
+Je pars sur Hostinger parce que le KVM 2 offre 8 Go de RAM pour 5,99 € en promo, que l'uptime Labo atteint 99,95 % depuis l'Afrique de l'Ouest, et que n8n tourne mieux avec de la marge mémoire. Les plateformes d'automatisation facturées à l'exécution dépassent vite 20 € par mois (constaté le 23/11/2026) dès que tes scénarios tournent en continu. Ton VPS est remboursé en un trimestre.
 
-Contabo aligne 4 Go à 4,50 € en promo (relevé le 15/11/2026), mais son uptime mesuré sur 30 jours plafonne à 99,85 % depuis l'Afrique de l'Ouest, et la latence relevée depuis Douala grimpe à 388 ms contre 312 ms pour Hostinger. Sur un automate qui déclenche des webhooks, 76 ms se voient.
+Si tu veux un tarif sans hausse au renouvellement, Vultr Cloud Compute 2 Go s'affiche à 10,00 €/mois à plat (relevé le 15/11/2026) avec 99,97 % d'uptime en Europe et 298 ms de latence mesurée depuis Douala, tandis que DigitalOcean Droplet 1 Go démarre à 6,00 €/mois pour de petits workflows.
 
 Hostinger affiche aussi 99,98 % d'uptime depuis l'Europe et 99,97 % depuis l'Amérique du Nord (relevés Labo sur 30 jours, ping toutes les 60 s, 3 régions). Tu veux trier par chiffre ? Le [calculateur de coût](/outils/) ordonne les plans par renouvellement réel, pas par promo. Si l'automatisation devient ton métier, le silo [métiers](/metiers/) détaille les stacks facturables.
 
@@ -79,7 +79,7 @@ systemctl reload caddy
 
 Ton certificat Let's Encrypt tombe en une à deux minutes. Recharge la page en HTTPS, c'est fini.
 
-7. **Branche le DNS.** Chez ton registrar, l'enregistrement A « n8n » vers l'IP du VPS. Ma propagation a pris 4 minutes sur un domaine Hostinger, mais prévois jusqu'à une heure ailleurs.
+7. **Branche le DNS.** Chez ton registrar (Hostinger ou Namecheap), l'enregistrement A « n8n » vers l'IP du VPS. Ma propagation a pris 4 minutes sur un domaine Hostinger, mais prévois jusqu'à une heure ailleurs.
 8. **Sauvegarde.** Un tar hebdomadaire du volume suffit :
 
 ```bash
@@ -93,11 +93,11 @@ Petit aveu utile : le pare-feu Hostinger m'a bloqué le port 5678 pendant vingt 
 
 | Usage | Besoin | Plan recommandé | Prix (relevé le 23/11/2026) |
 |---|---|---|---|
-| 1 à 2 workflows de test, un site vitrine branché | 4 Go RAM, 1 vCPU | KVM 1 | 4,99 € en promo, puis 10,49 €/mois |
-| 3 à 8 workflows, PostgreSQL dédié, files d'attente | 8 Go RAM, 2 vCPU | KVM 2 | 5,99 € en promo, puis 13,99 €/mois |
-| 10 workflows et plus, mode queue, deux instances | 16 Go RAM, 4 vCPU | KVM 4 | 9,99 € en promo, puis 21,99 €/mois |
+| 1 à 2 workflows légers de test | 1 Go RAM, tarif linéaire | DigitalOcean Droplet 1 Go | 6,00 €/mois (sans hausse) |
+| 2 à 4 workflows actifs avec webhook | 2 Go RAM, NVMe | Vultr Cloud Compute 2 Go | 10,00 €/mois (sans hausse) |
+| 3 à 8 workflows, PostgreSQL dédié, files d'attente | 8 Go RAM, 2 vCPU | Hostinger KVM 2 | 5,99 € en promo, puis 13,99 €/mois |
 
-Pour un usage personnel ou une petite agence, le KVM 2 (8 Go de RAM, 2 vCPU) reste le plan le plus rentable testé par le Labo amens.store : 5,99 € par mois en promo, 13,99 € au renouvellement (relevé le 15/11/2026, inchangé le 23/11/2026). Il absorbe n8n, un PostgreSQL dédié et une dizaine de workflows actifs sans swap. Le KVM 1 à 4 Go tient deux workflows légers, guère plus : c'est un piège dès que tu branches trois workflows, parce que le mode file d'attente de n8n consomme 1,5 Go à lui seul lors des pics. Côté réseau, Hostinger affiche 99,98 % d'uptime depuis l'Europe et 312 ms de latence depuis Douala, 296 ms depuis Abidjan, 284 ms depuis Dakar (relevés sur 30 jours, ping toutes les 60 s, 3 régions dans notre [Labo amens.store](/labo/)). Tu peux aussi [déployer ton app Lovable sur le même serveur](/?v=article&slug=deployer-mon-app%2Flovable%2Fdomaine) via Coolify ou comparer le [vrai coût sur 3 ans](/?v=article&slug=outils%2Fvrai-cout-3-ans) avant de signer. Le KVM 4 à 16 Go (9,99 € en promo) ne se justifie qu'au-delà de dix workflows parallèles.
+Pour un usage personnel ou une petite agence, le KVM 2 (8 Go de RAM, 2 vCPU) reste le plan le plus rentable testé par le Labo amens.store : 5,99 € par mois en promo, 13,99 € au renouvellement (relevé le 15/11/2026, inchangé le 23/11/2026). Il absorbe n8n, un PostgreSQL dédié et une dizaine de workflows actifs sans swap. Un VPS de 1 à 2 Go chez DigitalOcean ou Vultr tient quelques scénarios simples, mais dès que tu branches le mode file d'attente de n8n, le pic mémoire dépasse 1,5 Go. Côté réseau, Hostinger affiche 99,98 % d'uptime depuis l'Europe et 312 ms de latence depuis Douala, 296 ms depuis Abidjan, 284 ms depuis Dakar (relevés sur 30 jours, ping toutes les 60 s, 3 régions dans notre [Labo amens.store](/labo/)). Tu peux aussi [déployer ton app Lovable sur le même serveur](/?v=article&slug=deployer-mon-app%2Flovable%2Fdomaine) via Coolify ou comparer le [vrai coût sur 3 ans](/?v=article&slug=outils%2Fvrai-cout-3-ans) avant de signer.
 
 ## 5. Le vrai coût sur 12 à 36 mois
 
@@ -109,7 +109,7 @@ Hypothèse Labo : la promo couvre les 12 premiers mois, le renouvellement prend 
 | 24 mois | 5,99 €/mois (12 premiers mois) | 13,99 €/mois | 239,76 € |
 | 36 mois | 5,99 €/mois (12 premiers mois) | 13,99 €/mois | 407,64 € |
 
-Le n8n cloud officiel coûte environ 20 € par mois (constaté le 23/11/2026), soit 720 € sur 36 mois. Le VPS Hostinger KVM 2 à 8 Go revient à 5,99 € par mois en promo puis 13,99 € au renouvellement (relevé le 15/11/2026) : 71,88 € la première année, 407,64 € cumulés sur 36 mois. L'auto-hébergé t'économise plus de 300 € sur trois ans, avec un uptime mesuré à 99,98 % en Europe et 99,95 % depuis l'Afrique de l'Ouest sur 30 jours ([Labo amens.store](/labo/), ping toutes les 60 s, 3 régions). La licence coûte 0 € pour un usage interne, n8n reste libre dans ce cadre. Le vrai piège se situe ailleurs : le renouvellement double le tarif, prévois-le dès le dixième mois. Pour industrialiser plusieurs clients, le silo [agences](/agences/) montre comment répartir des instances n8n. Chiffre à retenir : ta première année promo coûte moins que trois mois de cloud n8n.
+Un abonnement SaaS d'automatisation coûte environ 20 € par mois (constaté le 23/11/2026), soit 720 € sur 36 mois. Le VPS Hostinger KVM 2 à 8 Go revient à 5,99 € par mois en promo puis 13,99 € au renouvellement (relevé le 15/11/2026) : 71,88 € la première année, 407,64 € cumulés sur 36 mois. À titre de comparaison, un serveur Vultr 2 Go à 10,00 €/mois à tarif fixe revient à 360,00 € sur 36 mois, et un Droplet DigitalOcean 1 Go à 216,00 € sur 36 mois. L'auto-hébergé t'économise plus de 300 € sur trois ans, avec un uptime mesuré à 99,98 % en Europe et 99,95 % depuis l'Afrique de l'Ouest sur 30 jours ([Labo amens.store](/labo/), ping toutes les 60 s, 3 régions). La licence reste gratuite pour un usage interne. Le vrai piège se situe ailleurs : chez Hostinger, le renouvellement double le tarif, prévois-le dès le dixième mois. Pour industrialiser plusieurs clients, le silo [agences](/agences/) montre comment répartir des instances.
 
 ## 6. Erreurs fréquentes et correctifs
 
@@ -131,7 +131,7 @@ Docker a généré une nouvelle N8N_ENCRYPTION_KEY au redémarrage suivant, et t
 
 ### Le serveur tombe en swap la nuit
 
-En mode queue, n8n empile les exécutions. Sur 4 Go, c'est la spirale classique : coupe la file ou monte au KVM 2.
+En mode queue, n8n empile les exécutions. Sur 1 à 2 Go, c'est la spirale classique : coupe la file ou monte à 8 Go sur le KVM 2.
 
 ### Le certificat Let's Encrypt refuse d'émettre
 
@@ -147,9 +147,9 @@ Un tar hebdomadaire du volume suffit. La commande exacte est à l'étape 8.
 
 Oui, via npm et Node.js. Docker reste la voie la plus propre pour les mises à jour et pour le volume n8n_data. Je déconseille npm en production.
 
-### Le plan KVM 1 suffit-il vraiment ?
+### 1 Go de RAM chez DigitalOcean suffit-il pour n8n ?
 
-Jusqu'à deux workflows de test, oui. Dès trois workflows ou un PostgreSQL dédié, non : la RAM file vers 90 % et le swap s'installe.
+Pour un ou deux workflows simples, oui. Dès trois workflows parallèles ou un PostgreSQL dédié, vise 2 Go sur Vultr ou 8 Go sur le KVM 2 pour éviter le swap.
 
 ### Combien coûte la licence n8n ?
 
@@ -167,11 +167,11 @@ Non. Tout vit dans le volume n8n_data, sur ton disque. Seuls les nœuds tiers ap
 
 Mon verdict tient en trois chiffres : 5,99 € en promo, 99,98 % d'uptime mesuré depuis l'Europe, 10 minutes d'installation. Si tu automatises plus de deux processus par semaine, l'auto-hébergé sur KVM 2 se rembourse avant le premier renouvellement.
 
-La faiblesse existe, je la signale : le renouvellement passe à 13,99 € par mois (relevé le 15/11/2026) et le support de premier niveau traîne le dimanche soir. Pour un parc de clients, croise ce guide avec notre comparateur de renouvellements avant de signer.
+La faiblesse existe, je la signale : le renouvellement passe à 13,99 € par mois (relevé le 15/11/2026) et le support de premier niveau traîne le dimanche soir. Si tu préfères un tarif mensuel fixe sans engagement long, regarde Vultr ou DigitalOcean dans notre comparateur de renouvellements.
 
 Prêt à brancher tes premiers workflows ?
 
-<a rel="sponsored" href="https://www.hostinger.fr/vps-hebergement?utm_source=amens&utm_medium=affiliate&utm_content=ia-automatisation/n8n/hostinger">Consulter les VPS KVM Hostinger pour n8n sur Hostinger.fr</a>
+<a rel="sponsored" href="https://www.hostinger.com?REFERRALCODE=XVCFABRICNC4&utm_source=amens&utm_medium=affiliate&utm_content=ia-automatisation/n8n/hostinger">Consulter les VPS KVM Hostinger pour n8n (-20 % partenaire)</a>
 
 ---
 

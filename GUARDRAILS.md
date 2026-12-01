@@ -59,8 +59,8 @@ visiteur (termes stratégiques interdits dans le texte visible).
    `/api/leads`, `/api/llms.txt`, `/api/squelette`, `/api/sante`.
 9. **Footer sticky** (`mt-auto`) + disclosure d'affiliation + newsletter ;
    header sticky + navigation.
-10. **Seuils planchers du contenu** : ≥ 10 articles publiés, ≥ 8 hébergeurs
-    mesurés (24 lignes uptime, 24 latences, 8 tarifs).
+10. **Seuils planchers du contenu** : ≥ 10 articles publiés, ≥ 6 hébergeurs
+    mesurés (18 lignes uptime, 18 latences, 8 tarifs).
 11. **SSR par URL (correctif GEO, nov. 2026)** : l'état de navigation est lu
     côté serveur (`searchParams` → `initialNav` → store zustand fourni par
     `<NavProvider>`, créé AVEC l'état initial — jamais de mutation de store
@@ -89,6 +89,22 @@ visiteur (termes stratégiques interdits dans le texte visible).
    abaissé pour « faire passer » un rouge.
 
 ### Journal des force majeure
+
+- **2026-12-01 — Mise à jour des partenaires d'affiliation approuvés (6 hébergeurs)** :
+  sur demande explicite de l'utilisateur, suppression de toute référence aux
+  plateformes n'ayant pas approuvé notre demande d'affiliation et consolidation
+  du catalogue sur les 6 plateformes approuvées (`Hostinger`, `Vultr`,
+  `DigitalOcean`, `PlanetHoster`, `Cloudstore Africa`, `Namecheap`) + service
+  interne `Pack WhatsApp`. Fichiers impactés : `scripts/seed-core.ts`,
+  `scripts/seed-articles.ts`, `scripts/daily-blog-plan.ts`, `src/app/api/articles/route.ts`,
+  `src/app/api/llms.txt/route.ts`, `src/app/page.tsx`, `src/lib/labo-data.ts`,
+  `src/lib/pipeline/keywords.ts`, `src/components/amens/home-view.tsx`,
+  `src/components/amens/promos-view.tsx`, `skills/pipeline-amens/references/angles.json`,
+  `skills/blueocean-keywords/scripts/prioriser.py`, `scripts/regression-check.ts`,
+  `config/regression-baseline.json`, `tests/instant-navigation.test.ts`,
+  l'ensemble des articles dans `content/articles/` et `content/drafts/`, ainsi
+  que SQLite + Neon PostgreSQL. Seuils Labo ajustés de 8 → 6 hébergeurs
+  (18 lignes uptime, 18 latences, 8 tarifs).
 
 - **2026-11-24 — Audit profond & correctifs de finition (hydratation, liens
   internes crawlers, tableaux, touch targets)** : l'audit (scripts/audit-contenu.ts

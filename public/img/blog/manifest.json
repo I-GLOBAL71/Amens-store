@@ -89,5 +89,26 @@
     "localPath": "/img/blog/pannes-panne-ovh-en-ce-moment.webp",
     "blobUrl": "https://sgfe68tdnhkfunsg.private.blob.vercel-storage.com/blog/pannes-panne-ovh-en-ce-moment.webp",
     "bytes": 22922
+  },
+  "metiers/restaurant-abidjan-prix": {
+    "slug": "metiers/restaurant-abidjan-prix",
+    "fileSlug": "metiers-restaurant-abidjan-prix",
+    "localPath": "/img/blog/metiers-restaurant-abidjan-prix.webp",
+    "blobUrl": "https://sgfe68tdnhkfunsg.private.blob.vercel-storage.com/blog/metiers-restaurant-abidjan-prix.webp",
+    "bytes": 23686
+  },
+  "deployer-mon-app/deploy-lovable-app-on-vercel": {
+    "slug": "deployer-mon-app/deploy-lovable-app-on-vercel",
+    "fileSlug": "deployer-mon-app-deploy-lovable-app-on-vercel",
+    "localPath": "/img/blog/deployer-mon-app-deploy-lovable-app-on-vercel.webp",
+    "blobUrl": "https://sgfe68tdnhkfunsg.private.blob.vercel-storage.com/blog/deployer-mon-app-deploy-lovable-app-on-vercel.webp",
+    "bytes": 21608
+  },
+  "migrer/quitter-sans-preavis-maroc": {
+    "slug": "migrer/quitter-sans-preavis-maroc",
+    "fileSlug": "migrer-quitter-sans-preavis-maroc",
+    "localPath": "/img/blog/migrer-quitter-sans-preavis-maroc.webp",
+    "blobUrl": "https://sgfe68tdnhkfunsg.private.blob.vercel-storage.com/blog/migrer-quitter-sans-preavis-maroc.webp",
+    "bytes": 21684
   }
 }

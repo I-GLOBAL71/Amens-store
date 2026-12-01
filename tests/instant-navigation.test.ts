@@ -58,13 +58,13 @@ describe("Ouverture instantanée depuis le cache client", () => {
   const articles: ArticleDTO[] = [
     makeArticle({ id: "1", slug: "ia-automatisation/n8n", silo: "ia-automatisation", views: 50 }),
     makeArticle({ id: "2", slug: "ia-automatisation/ollama", silo: "ia-automatisation", views: 20 }),
-    makeArticle({ id: "3", slug: "afrique/orange-money", silo: "afrique", angle: 3, primaryProgram: "nindohost", views: 40 }),
+    makeArticle({ id: "3", slug: "afrique/orange-money", silo: "afrique", angle: 3, primaryProgram: "cloudstore", views: 40 }),
   ];
 
   const programs: ProgramDTO[] = [
     makeProgram({ id: "p1", slug: "hostinger-vps", context: "vps_ia", priorityScore: 95, geoTarget: "global" }),
-    makeProgram({ id: "p2", slug: "contabo-vps", context: "vps_ia", priorityScore: 80, geoTarget: "global" }),
-    makeProgram({ id: "p3", slug: "nindohost", context: "mutualise", priorityScore: 70, geoTarget: "africa" }),
+    makeProgram({ id: "p2", slug: "vultr", context: "vps_ia", priorityScore: 80, geoTarget: "global" }),
+    makeProgram({ id: "p3", slug: "cloudstore", context: "mutualise", priorityScore: 70, geoTarget: "africa" }),
   ];
 
   it("filtre instantanément les articles par silo sans requête réseau", () => {
@@ -83,11 +83,11 @@ describe("Ouverture instantanée depuis le cache client", () => {
 
   it("filtre et priorise les programmes Afrique comme l'API /api/programs", () => {
     const africa = filterCachedPrograms(programs, { geo: "africa" });
-    expect(africa?.programs[0].slug).toBe("nindohost");
+    expect(africa?.programs[0].slug).toBe("cloudstore");
     expect(africa?.programs[0].trackingUrl).toContain("utm_source=amens");
 
     const vps = filterCachedPrograms(programs, { context: "vps_ia" });
-    expect(vps?.programs.map((p) => p.slug)).toEqual(["hostinger-vps", "contabo-vps"]);
+    expect(vps?.programs.map((p) => p.slug)).toEqual(["hostinger-vps", "vultr"]);
   });
 
   it("construit immédiatement le détail d'un article avec maillage et affiliation UTM", () => {
@@ -96,7 +96,7 @@ describe("Ouverture instantanée depuis le cache client", () => {
     expect(detail?.article.slug).toBe("ia-automatisation/n8n");
     expect(detail?.primaryProgram?.slug).toBe("hostinger-vps");
     expect(detail?.primaryProgram?.trackingUrl).toContain("utm_source=amens");
-    expect(detail?.alternatives.map((a) => a.slug)).toEqual(["contabo-vps"]);
+    expect(detail?.alternatives.map((a) => a.slug)).toEqual(["vultr"]);
     expect(detail?.maillage.silo.map((a) => a.slug)).toEqual(["ia-automatisation/ollama"]);
     expect(detail?.maillage.inter.map((a) => a.slug)).toEqual(["afrique/orange-money"]);
   });

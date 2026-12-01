@@ -15,6 +15,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { db } from "../src/lib/db";
+import { rechercherMotsCles } from "../src/lib/pipeline/keywords";
 import { angleById } from "../src/lib/pipeline/types";
 import { runPy, SCRIPTS } from "../src/lib/pipeline/py";
 import { computeSlug, extractFaq, runPipeline } from "../src/lib/pipeline/runner";
@@ -41,6 +42,31 @@ export interface DailyPlanFile {
 }
 
 const PLAN_PATH = path.join(process.cwd(), "config", "daily-blog-plan.json");
+
+const LIVE_SEEDS_BY_ANGLE: Record<number, string> = {
+  1: "auto-héberger ia vps",
+  2: "déployer app ia domaine",
+  3: "hébergeur web mobile money",
+  4: "comparatif vps prix renouvellement",
+  5: "migrer hébergement wordpress",
+  6: "code promo hébergement web",
+  7: "adresse email pro domaine",
+  8: "panne hébergeur serveur",
+  9: "site web entreprise prix",
+  10: "hébergement agence web",
+};
+
+const OFF_TOPIC_RE =
+  /\b(chiens?|chats?|animaux|h[ôo]tel|g[îi]te|camping|airbnb|chambre|location\s+vacances|auberge|appartement|maison)\b/i;
+const ON_TOPIC_RE =
+  /\b(vps|h[ée]berg\w*|serveur|domaine|ssl|dns|wordpress|n8n|ollama|coolify|lovable|vercel|vultr|digitalocean|planethoster|cloudstore|namecheap|hostinger|ovh|email|smtp|dkim|spf|site\s+web|agence|cloud|mobile\s+money|orange\s+money|wave|momo|panne|migrer|migration|renouvellement|promo)\b/i;
+
+export function isOnTopicHostingKeyword(query: string): boolean {
+  const q = query.trim();
+  if (q.split(/\s+/).length < 2) return false;
+  if (OFF_TOPIC_RE.test(q)) return false;
+  return ON_TOPIC_RE.test(q);
+}
 
 const DEFAULT_SEEDS_BY_ANGLE: Record<number, { requete: string; title: string }[]> = {
   1: [
@@ -118,20 +144,55 @@ async function generatePlanForDate(date: string): Promise<DailyPlanFile> {
     const angleId = ((daySeed + i * 3) % 10) + 1;
     const angleDef = angleById(angleId)!;
 
-    // Chercher une requête CIBLER non utilisée dans KeywordResearch, sinon fallback seed
-    const dbKws = await db.keywordResearch.findMany({
-      where: { angle: angleId, verdict: "CIBLER" },
-      orderBy: { difficulte: "asc" },
-    });
-
+    // 1. Sourcing Blue Ocean en direct (suggest.py Google/Bing multi-pays + prioriser.py)
     let requete = "";
     let title = "";
-    for (const kw of dbKws) {
+    const liveSeed = LIVE_SEEDS_BY_ANGLE[angleId] ?? "hébergement web";
+    const liveRes = await rechercherMotsCles(liveSeed, angleId, angleDef.programme);
+    const liveCandidates = liveRes.rows
+      .filter((r) => r.verdict === "CIBLER" && isOnTopicHostingKeyword(r.requete))
+      .sort((a, b) => a.scoreDifficulte - b.scoreDifficulte);
+
+    for (const kw of liveCandidates) {
       const candidateSlug = `${angleDef.silo}/${slugifySimple(kw.requete)}`;
       if (!existingSlugs.has(candidateSlug)) {
         requete = kw.requete;
         title = `${kw.requete.charAt(0).toUpperCase() + kw.requete.slice(1)} : guide complet et testé (2026)`;
+        // Persister le mot-clé sourcé en base si absent
+        const exists = await db.keywordResearch.findFirst({ where: { requete: kw.requete } });
+        if (!exists) {
+          await db.keywordResearch.create({
+            data: {
+              graine: liveSeed,
+              requete: kw.requete,
+              angle: angleId,
+              classeVolume: kw.classeVolume || "moyen",
+              difficulte: kw.scoreDifficulte,
+              resistanceAio: kw.resistanceAio || "forte",
+              potentiel: kw.potentiel || "fort",
+              verdict: kw.verdict,
+              source: liveRes.source,
+            },
+          });
+        }
         break;
+      }
+    }
+
+    // 2. Fallback sur les mots-clés CIBLER déjà en base (filtrés hors-sujet)
+    if (!requete) {
+      const dbKws = await db.keywordResearch.findMany({
+        where: { angle: angleId, verdict: "CIBLER" },
+        orderBy: { difficulte: "asc" },
+      });
+      for (const kw of dbKws) {
+        if (!isOnTopicHostingKeyword(kw.requete)) continue;
+        const candidateSlug = `${angleDef.silo}/${slugifySimple(kw.requete)}`;
+        if (!existingSlugs.has(candidateSlug)) {
+          requete = kw.requete;
+          title = `${kw.requete.charAt(0).toUpperCase() + kw.requete.slice(1)} : guide complet et testé (2026)`;
+          break;
+        }
       }
     }
 
@@ -254,6 +315,20 @@ async function publishReady(plan: DailyPlanFile) {
     const humStep = pipeline.steps.find((st) => st.skillSlug === "humanisation-100");
     const faq = extractFaq(humanized);
     const angleDef = angleById(s.angle);
+    const primaryProgram =
+      s.angle === 3
+        ? "cloudstore"
+        : s.angle === 5 || s.angle === 8
+          ? "planethoster"
+          : s.angle === 7
+            ? "hostinger-email"
+            : s.angle === 9
+              ? "pack-whatsapp"
+              : s.angle === 10
+                ? "digitalocean-agence"
+                : s.angle === 4 || s.angle === 6
+                  ? "hostinger-web"
+                  : "hostinger-vps";
 
     await db.article.upsert({
       where: { slug },
@@ -264,6 +339,7 @@ async function publishReady(plan: DailyPlanFile) {
         excerpt: excerptFrom(humanized, 220),
         content: pipeline.cleanedContent,
         faqJson: JSON.stringify(faq),
+        primaryProgram,
         seoScore: seoStep?.score ?? 100,
         geoScore: geoStep?.score ?? 85,
         humanScore: humStep?.score ?? 100,
@@ -281,6 +357,7 @@ async function publishReady(plan: DailyPlanFile) {
         excerpt: excerptFrom(humanized, 220),
         content: pipeline.cleanedContent,
         faqJson: JSON.stringify(faq),
+        primaryProgram,
         seoScore: seoStep?.score ?? 100,
         geoScore: geoStep?.score ?? 85,
         humanScore: humStep?.score ?? 100,

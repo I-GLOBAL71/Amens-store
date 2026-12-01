@@ -50,7 +50,7 @@ const MARQUEURS_ACCUEIL: string[] = [
   "Guides testés · prix datés · données Labo publiques",
   "Assistant — 3 questions, ton hébergeur",
   "Guides testés en ligne",
-  "Uptime moyen Labo (8 hébergeurs)",
+  "Uptime moyen Labo (6 hébergeurs)",
   "Tarifs d’hébergement suivis",
   "Latence mesurée depuis Douala",
   "Orange Money, MTN MoMo, Wave",

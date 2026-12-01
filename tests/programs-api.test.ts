@@ -67,4 +67,32 @@ describe("API GET /api/programs", () => {
     const res400 = await getPrograms(new Request("http://localhost:3000/api/programs?angle=abc"));
     expect(res400.status).toBe(400);
   });
+
+  it("ne expose que les 6 plateformes d'affiliation approuvées (+ service WhatsApp)", async () => {
+    const res = await getPrograms(new Request("http://localhost:3000/api/programs"));
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as {
+      programs: { slug: string; affiliateUrl: string; trackingUrl: string }[];
+    };
+    const allowedHosts = [
+      "www.hostinger.com",
+      "www.vultr.com",
+      "m.do.co",
+      "www.planethoster.com",
+      "cloudstore.africa",
+      "namecheap.pxf.io",
+      "wa.me",
+    ];
+    expect(body.programs.length).toBe(12);
+    for (const p of body.programs) {
+      const host = new URL(p.affiliateUrl).hostname;
+      expect(allowedHosts).toContain(host);
+    }
+    expect(body.programs.some((p) => p.affiliateUrl.includes("REFERRALCODE=XVCFABRICNC4"))).toBe(true);
+    expect(body.programs.some((p) => p.affiliateUrl === "https://www.vultr.com/?ref=9938671")).toBe(true);
+    expect(body.programs.some((p) => p.affiliateUrl === "https://m.do.co/c/51bfca321472")).toBe(true);
+    expect(body.programs.some((p) => p.affiliateUrl === "https://www.planethoster.com/goph-fabrice-william-tchuite")).toBe(true);
+    expect(body.programs.some((p) => p.affiliateUrl === "https://cloudstore.africa/?ref=RU3M-T2J7")).toBe(true);
+    expect(body.programs.some((p) => p.affiliateUrl === "https://namecheap.pxf.io/ZdM9OR")).toBe(true);
+  });
 });

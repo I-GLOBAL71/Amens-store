@@ -49,9 +49,17 @@ function Assistant() {
   const [paiement, setPaiement] = useState<string | null>(null);
   const [budget, setBudget] = useState<string | null>(null);
 
-  const contexte =
-    projet === "ia" || projet === "app" ? "vps_ia" : projet === "email" ? "email" : projet === "agence" ? "agence" : "mutualise";
   const geo = paiement === "mobile" ? "africa" : undefined;
+  const contexte =
+    projet === "ia" || projet === "app"
+      ? "vps_ia"
+      : projet === "email"
+        ? "email"
+        : projet === "agence"
+          ? "agence"
+          : geo
+            ? "afrique"
+            : "mutualise";
   const { data, isLoading } = usePrograms(
     step === 3 ? { context: contexte, ...(geo ? { geo } : {}), enabled: true } : { enabled: false }
   );
@@ -309,7 +317,7 @@ export function HomeView() {
   const stats = [
     { label: "Guides testés en ligne", value: `${nbArticles}`, sub: "réponse dès les premières lignes, chiffres datés" },
     {
-      label: "Uptime moyen Labo (8 hébergeurs)",
+      label: "Uptime moyen Labo (6 hébergeurs)",
       value: labo
         ? `${(Object.values(labo.kpi.avgUptime).reduce((a, b) => a + b, 0) / Math.max(Object.keys(labo.kpi.avgUptime).length, 1)).toFixed(2)} %`
         : "…",

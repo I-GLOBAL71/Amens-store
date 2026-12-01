@@ -92,16 +92,16 @@ export async function POST(req: Request) {
 
   const primaryProgram =
     body.primaryProgram ??
-    (angle === 1
+    (angle === 1 || angle === 2 || angle === 4 || angle === 6
       ? "hostinger-vps"
       : angle === 3
-        ? "nindohost"
-        : angle === 5
-          ? "cloudways"
+        ? "cloudstore"
+        : angle === 5 || angle === 8
+          ? "planethoster"
           : angle === 7
             ? "hostinger-email"
             : angle === 10
-              ? "cloudways"
+              ? "digitalocean-agence"
               : angle === 9
                 ? "pack-whatsapp"
                 : "hostinger-vps");

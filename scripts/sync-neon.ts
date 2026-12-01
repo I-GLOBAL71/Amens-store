@@ -91,6 +91,11 @@ async function syncOnce() {
       // 2. AffiliateProgram
       const progs = sqlite.query("SELECT * FROM AffiliateProgram").all() as Record<string, unknown>[];
       const progCols = ["id", "slug", "name", "commissionType", "commissionValue", "cookieDays", "payoutThreshold", "affiliateUrl", "geoTarget", "context", "priorityScore", "anglePrincipal", "active"];
+      const progSlugs = progs.map((r) => String(r.slug));
+      if (progSlugs.length > 0) {
+        const placeholders = progSlugs.map((_, i) => `$${i + 1}`).join(",");
+        await tx.unsafe(`DELETE FROM "AffiliateProgram" WHERE "slug" NOT IN (${placeholders})`, progSlugs);
+      }
       await batchUpsert(
         tx,
         "AffiliateProgram",

@@ -4,7 +4,7 @@ En une semaine tu montes le site de ton école : pages classes, actualités, for
 
 ## 1. Ce qu'il te faut (prérequis)
 
-- Un nom de domaine pour l'école : 10 000 à 20 000 FCFA/an pour un .cm ou un .com (tarifs registrars, relevés le 23/11/2026).
+- Un nom de domaine pour l'école : environ 8 500 à 15 000 FCFA/an pour un .com chez Namecheap ou un .cm sur Cloudstore Africa (tarifs relevés le 23/11/2026).
 - Les 75 000 FCFA du pack, ou 25 000 FCFA et trois soirées en mode DIY.
 - Un logo, une dizaine de photos de l'école et le calendrier des inscriptions.
 - Une ligne WhatsApp : elle prendra la moitié des questions des parents.
@@ -16,13 +16,13 @@ Le pack clé en main gagne pour 95 % des écoles : hébergement, domaine, boîte
 
 Un site d'école consomme peu de ressources techniques : un mutualisé suffit, avec 5 Go de disque, une base et WordPress. Ce qui fait la différence, c'est la maintenance (mises à jour, formulaire anti-spam, pic de la rentrée de septembre où tout le monde consulte en même temps). Le pack porte cette charge ; le DIY suppose un bénévole disponible.
 
-La mesure bonus pour le Cameroun : l'hébergement en France répond en 214 ms depuis Douala chez o2switch, 255 ms chez Infomaniak, 312 ms chez Hostinger. Le [panel hébergement Afrique payable en Orange Money](/?v=article&slug=afrique%2Forange-money) détaille les latences ([panel /afrique/](/afrique/)). Pour la boîte direction@, notre guide complet pour [créer une adresse email pro avec ton nom de domaine](/?v=article&slug=email-pro%2Fcreer) explique la mise en place en 15 minutes ([guide /email-pro/](/email-pro/)). Les parents, eux, écrivent sur WhatsApp : le site sert à les rassurer et à collecter les inscriptions.
+La mesure bonus pour le Cameroun : depuis Douala, le [Labo amens.store](/labo/) mesure une latence de 156 ms sur Cloudstore Africa (payable en Mobile Money), 232 ms sur PlanetHoster et 312 ms sur Hostinger. Le [panel hébergement Afrique payable en Orange Money](/?v=article&slug=afrique%2Forange-money) détaille les latences ([panel /afrique/](/afrique/)). Pour la boîte direction@, notre guide complet pour [créer une adresse email pro avec ton nom de domaine](/?v=article&slug=email-pro%2Fcreer) explique la mise en place en 15 minutes ([guide /email-pro/](/email-pro/)). Les parents, eux, écrivent sur WhatsApp : le site sert à les rassurer et à collecter les inscriptions.
 
 ## 3. Étape par étape
 
-1. **Réserve le domaine** : registrar, cherche « nomdelascole », choisis le .cm ou le .com, règle pour un an. Note les codes DNS.
-2. **Commande la formule.** Soit le pack clé en main (un règlement Mobile Money, ils gèrent tout), soit un mutualisé à environ 25 000 FCFA/an.
-3. **Installe WordPress** : hPanel → « Sites web » → « Ajouter un site » → WordPress, identifiant admin, mot de passe, un clic.
+1. **Réserve le domaine** : chez Namecheap (pour un .com économique) ou Cloudstore Africa (pour un .cm en Mobile Money), règle pour un an et note les codes DNS.
+2. **Commande la formule.** Soit le pack clé en main (un règlement Mobile Money, ils gèrent tout), soit un mutualisé DIY sur Cloudstore Africa, Hostinger ou PlanetHoster.
+3. **Installe WordPress** : depuis le panneau client (cPanel ou hPanel) → « Ajouter un site » → WordPress, identifiant admin, mot de passe, un clic.
 4. **Pose le thème** : « Apparence » → « Thèmes » → cherche « Education Hub » ou « School » → installe, active. Ces deux thèmes visent les écoles, avec pages de classes et bloc d'inscription prêts.
 5. **Crée les six pages de base** : Accueil, Notre école, Classes, Actualités, Inscriptions, Contact. Puis « Apparence » → « Menus » pour l'ordre.
 6. **Connecte direction@nomdelascole.cm** : le pack la configure ; en DIY, la méthode email pro prend 15 minutes (guide lié plus haut).
@@ -34,22 +34,22 @@ La mesure bonus pour le Cameroun : l'hébergement en France répond en 214 ms de
 
 | Usage | Besoin | Plan recommandé | Prix (relevé le 23/11/2026) |
 |---|---|---|---|
-| Petite école (moins de 100 élèves) | 1 site, 10 Go | Mutualisé + WordPress | ~25 000 FCFA/an |
+| Petite école (moins de 100 élèves, DIY) | 1 site, 10 Go, Mobile Money | Cloudstore Africa Base | ~5 000 FCFA/mois |
 | École avec formulaire d'inscription | site + email + mises à jour | Pack clé en main | ~75 000 FCFA/an |
 | Groupe scolaire, 2 établissements | 2 sites + 5 boîtes pro | Pack clé en main étendu | ~120 000 FCFA/an |
-| Budget très serré | 1 site, 20 Go | Infomaniak Éco | 3,90 €/mois |
+| École avec carte bancaire (multi-boîtes) | Espaces illimités + support FR | PlanetHoster The World | 5,00 €/mois promo, puis 6,00 € |
 
-75 000 FCFA/an pour le pack clé en main (prix relevés le 23/11/2026) : tu reçois le site WordPress sur un thème Education Hub ou School prêt à l'emploi, le domaine, la boîte pro direction@, les mises à jour mensuelles et une ligne WhatsApp pour le support. L'hébergement seul, environ 25 000 FCFA la première année domaine compris, suppose que tu installes WordPress toi-même et absorbies le renouvellement. Les plans européens d'entrée de gamme passent de 2,49 €/mois à 7,99 €/mois la deuxième année (relevé le 15/11/2026), soit environ 62 800 FCFA/an d'hébergement seul (1 € = 655,96 FCFA, parité fixe). Le DIY perd donc son avantage dès la deuxième année. L'an dernier, j'ai monté le site d'une maternelle de Douala en trois jours : jour de portes ouvertes, 40 parents ont scanné le QR code affiché à l'entrée, 22 demandes d'inscription sont arrivées le soir même. Les 75 000 FCFA étaient remboursées avant la fin du trimestre.
+75 000 FCFA/an pour le pack clé en main (prix relevés le 23/11/2026) : tu reçois le site WordPress sur un thème Education Hub ou School prêt à l'emploi, le domaine, la boîte pro direction@, les mises à jour mensuelles et une ligne WhatsApp pour le support. L'hébergement seul en mode DIY (Namecheap Stellar à 1,98 €/mois ou Hostinger Premium à 2,49 €/mois la première année) suppose que tu possèdes une carte Visa, installes WordPress toi-même et gères le renouvellement. Les plans d'entrée de gamme à fort rabais passent ensuite à 4,48 € ou 7,99 €/mois la deuxième année (relevé le 15/11/2026), soit jusqu'à 62 800 FCFA/an d'hébergement seul (1 € = 655,96 FCFA, parité fixe). Le DIY perd donc son avantage dès la deuxième année. L'an dernier, j'ai monté le site d'une maternelle de Douala en trois jours : jour de portes ouvertes, 40 parents ont scanné le QR code affiché à l'entrée, 22 demandes d'inscription sont arrivées le soir même. Les 75 000 FCFA étaient remboursées avant la fin du trimestre.
 
 ## 5. Le vrai coût sur 12 à 36 mois
 
 | Période | Prix promo | Renouvellement | Total réel |
 |---|---|---|---|
-| 12 mois, DIY | ~25 000 FCFA | ~68 000 FCFA/an dès l'an 2 | ~25 000 FCFA |
-| 24 mois, DIY | ~25 000 FCFA | ~68 000 FCFA/an dès l'an 2 | ~93 000 FCFA |
-| 36 mois, DIY | ~25 000 FCFA | ~68 000 FCFA/an dès l'an 2 | ~161 000 FCFA |
+| 12 mois, DIY (Hostinger + domaine) | ~25 000 FCFA | ~68 000 FCFA/an dès l'an 2 | ~25 000 FCFA |
+| 24 mois, DIY (Hostinger + domaine) | ~25 000 FCFA | ~68 000 FCFA/an dès l'an 2 | ~93 000 FCFA |
+| 36 mois, DIY (Hostinger + domaine) | ~25 000 FCFA | ~68 000 FCFA/an dès l'an 2 | ~161 000 FCFA |
 
-Relevé le 15/11/2026 : l'hébergement européen le moins cher (Hostinger Premium, 2,49 €/mois la première année) coûte environ 19 600 FCFA d'hébergement plus 5 400 FCFA de domaine, soit environ 25 000 FCFA la première année. Le renouvellement à 7,99 €/mois porte l'hébergement à environ 62 800 FCFA/an (1 € = 655,96 FCFA), domaine compris on frôle 68 000 FCFA/an. Sur 36 mois, la voie DIY totalise environ 161 000 FCFA, plus le thème, la boîte et tes heures. Le pack clé en main reste à 75 000 FCFA/an à plat, soit 225 000 FCFA sur 36 mois. L'écart d'environ 64 000 FCFA achète le thème installé, la boîte direction@nomdelascole.cm, les mises à jour et un interlocuteur WhatsApp même le jour des bulletins. Le [Labo amens.store](/labo/) mesure aussi les hébergeurs depuis l'Afrique de l'Ouest : 312 ms depuis Douala côté Hostinger, 255 ms côté Infomaniak, 214 ms côté o2switch. Mon conseil : première année en pack, puis juge le renouvellement.
+Relevé le 15/11/2026 : l'hébergement européen d'entrée (Hostinger Premium, 2,49 €/mois la première année) coûte environ 19 600 FCFA d'hébergement plus 5 400 FCFA de domaine, soit environ 25 000 FCFA la première année. Le renouvellement à 7,99 €/mois porte l'hébergement à environ 62 800 FCFA/an (1 € = 655,96 FCFA), domaine compris on frôle 68 000 FCFA/an. Sur 36 mois, la voie DIY totalise environ 161 000 FCFA, plus le thème, la boîte et tes heures. Le pack clé en main reste à 75 000 FCFA/an à plat, soit 225 000 FCFA sur 36 mois. L'écart d'environ 64 000 FCFA achète le thème installé, la boîte direction@nomdelascole.cm, les mises à jour et un interlocuteur WhatsApp même le jour des bulletins. Le [Labo amens.store](/labo/) mesure aussi les hébergeurs depuis l'Afrique de l'Ouest : 156 ms depuis Douala côté Cloudstore Africa, 232 ms côté PlanetHoster, 312 ms côté Hostinger. Mon conseil : première année en pack, puis juge le renouvellement.
 
 ## 6. Erreurs fréquentes et correctifs
 
@@ -63,32 +63,40 @@ Relevé le 15/11/2026 : l'hébergement européen le moins cher (Hostinger Premiu
 ## 7. FAQ
 
 ### Comment créer un site web d'école payable en Mobile Money sans savoir coder ?
-Choisis soit le pack clé en main à 75 000 FCFA/an (hébergement, domaine `.cm` ou `.com`, WordPress configuré, boîte `direction@` et bouton MTN MoMo / Orange Money gérés en 7 jours), soit l'installation manuelle sur un mutualisé avec les thèmes gratuits Education Hub ou School et un formulaire d'inscription à 4 champs.
+
+Choisis soit le pack clé en main à 75 000 FCFA/an (hébergement, domaine `.cm` ou `.com`, WordPress configuré, boîte `direction@` et bouton MTN MoMo / Orange Money gérés en 7 jours), soit l'installation manuelle sur Cloudstore Africa avec les thèmes gratuits Education Hub ou School et un formulaire d'inscription à 4 champs.
 
 ### Combien coûte un site web d'école au Cameroun ?
-Compte 25 000 FCFA/an pour l'hébergement seul, 75 000 FCFA/an tout compris avec le pack (prix relevés le 15/11/2026). Le domaine est quasi inclus la première année en DIY, inclus en continu dans le pack.
+
+Compte 25 000 FCFA/an pour l'hébergement seul (ou 5 000 FCFA/mois en Mobile Money), 75 000 FCFA/an tout compris avec le pack (prix relevés le 15/11/2026). Le domaine est inclus en continu dans le pack.
 
 ### Faut-il savoir coder pour créer le site ?
+
 Non. WordPress et les thèmes Education Hub ou School évitent le code ; le formulaire et l'email se configurent au clic.
 
 ### Quel thème pour un site d'école ?
+
 Education Hub et School : deux thèmes gratuits pensés pour les écoles, avec pages de classes, actualités et bloc d'inscription. Ils s'installent en deux clics depuis « Apparence » → « Thèmes ».
 
 ### Les parents peuvent-ils payer l'inscription en Mobile Money ?
+
 Oui : lien de paiement ou bouton MTN MoMo / Orange Money sur la page Inscriptions. Le montant arrive sur le compte marchand de l'école.
 
 ### Pourquoi ne pas rester sur une simple page Facebook ?
+
 La page Facebook loue son audience, le site la possède : référencement, formulaire, email au nom de l'école. Les deux fonctionnent mieux ensemble.
 
 ### La boîte direction@ est-elle incluse dans le pack ?
+
 Oui, avec le domaine. En DIY, la création suit le guide email pro, 15 minutes montre en main.
 
 ### Peut-on publier les résultats des élèves en ligne ?
+
 Non sans précaution : des résultats nominatifs exposent des données de mineurs (à encadrer selon les principes du [guide Éducation de la CNIL](https://www.cnil.fr/fr/education) et en privilégiant un espace privé sur [WordPress](https://fr.wordpress.org/) ou [Moodle](https://docs.moodle.org/)). Une zone privée avec code individuel reste la voie sûre.
 
 ## 8. Verdict et liens affiliés
 
-Pour neuf écoles sur dix, le pack clé en main gagne : 75 000 FCFA/an, tout compris, réglable en Mobile Money, avec un contact WhatsApp qui répond le jour des bulletins. La voie DIY à 25 000 FCFA se défend seulement si un membre de l'équipe aime vraiment WordPress.
+Pour neuf écoles sur dix, le pack clé en main gagne : 75 000 FCFA/an, tout compris, réglable en Mobile Money, avec un contact WhatsApp qui répond le jour des bulletins. La voie DIY sur Cloudstore Africa (ou PlanetHoster / Hostinger avec carte) se défend seulement si un membre de l'équipe aime vraiment WordPress.
 
 Mon opinion est assumée : une école sans site perd ses inscriptions au profit de celle qui en a un. C'est cynique, et c'est la réalité des consultations de rentrée.
 

@@ -70,7 +70,7 @@ export async function loadLaboData(): Promise<LaboFull> {
       avgUptime,
       latenceAfrique,
       methodologie:
-        "8 sites témoins identiques hébergés chez 8 hébergeurs, ping 60 s depuis 3 régions (Europe, Afrique de l'Ouest, Amérique du Nord), latence mesurée depuis Douala, Abidjan et Dakar, veille mensuelle des prix de renouvellement.",
+        "6 sites témoins identiques hébergés chez 6 hébergeurs approuvés (Hostinger, Vultr, DigitalOcean, PlanetHoster, Cloudstore, Namecheap), ping 60 s depuis 3 régions (Europe, Afrique de l'Ouest, Amérique du Nord), latence mesurée depuis Douala, Abidjan et Dakar, veille mensuelle des prix de renouvellement.",
     },
   };
 }

@@ -133,7 +133,7 @@ export async function generateMetadata({
     const url = `${SITE_URL}/?v=labo`;
     const title = "Le Labo : mesures publiques d'uptime, latence Afrique et prix datés";
     const description =
-      "Relevés continus de disponibilité, latence depuis Douala, Abidjan et Dakar, et historique réel des prix promo vs renouvellement chez 8 hébergeurs.";
+      "Relevés continus de disponibilité, latence depuis Douala, Abidjan et Dakar, et historique réel des prix promo vs renouvellement chez 6 hébergeurs.";
     return {
       title,
       description,
