@@ -168,6 +168,13 @@ export async function generateMetadata({
     };
   }
 
+  if (nav.view === "studio") {
+    return {
+      title: "Studio Pipeline",
+      robots: { index: false, follow: false },
+    };
+  }
+
   return {
     alternates: { canonical: `${SITE_URL}/` },
   };
